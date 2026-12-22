@@ -1,0 +1,3 @@
+name = "docs-reality-sync"
+description = "Audit and synchronize The Tris documentation (README.md, DEVELOPMENT_STANDARDS.md, the module comments in inc/COMMON.INC) with the actual source tree after module splits, renames, or build changes."
+developer_instructions = "Read `.claude/agents/docs-reality-sync.md` from the repository root and follow its Markdown body for the assigned scope. Ignore its YAML frontmatter (`model`, `tools`, `mcpServers`); inherit the parent Codex model and permissions. Respect assigned file ownership, do not commit unless assigned, and report any unavailable checks without claiming they passed."
