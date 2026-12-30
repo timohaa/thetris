@@ -64,15 +64,15 @@ C:\THETRIS>thetris
 | src/SCREEN.ASM   | Text output and clearing the screen.                                                                     |
 | src/GAME.ASM     | The game itself: main loop, key handling, game over and typing a name into the high score table.         |
 | src/MOVE.ASM     | Dropping, moving and rotating the current piece.                                                         |
-| src/SCORE.ASM    | Removing full lines, scoring, level changes, sound effects and the score panel.                          |
+| src/SCORE.ASM    | Removing full lines, scoring, levels, sound effects, the score panel and number-to-text conversion.      |
 | src/NEXT.ASM     | Random numbers, picking the next piece and the next piece preview.                                       |
 | src/FILES.ASM    | Reading and writing the high score and setup files.                                                      |
 | src/PIECE.ASM    | Drawing, erasing and collision testing of blocks and pieces.                                             |
 | src/KEYBOARD.ASM | Keyboard interrupt handler.                                                                              |
 | src/DATA.ASM     | The data segment: texts, tables and variables.                                                           |
 | inc/COMMON.INC   | Constants, segments and the symbols the modules use from each other.                                     |
-| inc/DEFHIGH.ASM  | Default high score table                                                                                 |
-| inc/FONT.ASM     | Contains offsets into the graphic file that has all the characters and numbers.                          |
+| inc/DEFHIGH.ASM  | The empty high score tables of game A and game B.                                                        |
+| inc/FONT.ASM     | The characters of the font, their widths and their offsets into the font picture.                        |
 | inc/THETRIS.PAL  | A generated palette file                                                                                 |
 | gfx/*.OBJ        | These are the graphics as linkable OBJ files.                                                            |
 | gfx/*.LBM        | The graphics in Deluxe Paint format (320 px x 200 px, 256 colors)                                        |
