@@ -4,6 +4,8 @@
 
                 include common.inc
 
+setup_size      equ     17              ;bytes in the setup file, flags - pause_key
+
 cseg            segment
                 assume  cs:cseg,ds:dseg
 
@@ -23,7 +25,7 @@ read_highscores proc    near
                 mov     ds,dx
                 mov     ds:[data_handle],ax
                 mov     bx,ax
-                mov     cx,43*22        ;two tables of 11 entries, 43 bytes each
+                mov     cx,hs_entry*22  ;two tables of 11 entries
                 mov     dx,seg hstab_a
                 mov     ds,dx
                 mov     dx,offset hstab_a
@@ -53,7 +55,7 @@ write_highscores proc    near
                 mov     ds,dx
                 mov     ds:[data_handle],ax
                 mov     bx,ax
-                mov     cx,43*22        ;two tables of 11 entries, 43 bytes each
+                mov     cx,hs_entry*22  ;two tables of 11 entries
                 mov     dx,seg hstab_a
                 mov     ds,dx
                 mov     dx,offset hstab_a
@@ -78,7 +80,7 @@ hscrypt         proc    near
                 mov     es,dx
                 mov     di,offset hstab_a
 
-                mov     cx,22*43
+                mov     cx,22*hs_entry
 hscrypt_loop:   xor     es:[di],cl
                 inc     di
                 loop    hscrypt_loop
@@ -102,7 +104,7 @@ read_setup      proc    near
                 mov     ds,dx
                 mov     ds:[data_handle],ax
                 mov     bx,ax
-                mov     cx,17
+                mov     cx,setup_size
                 mov     dx,seg flags
                 mov     ds,dx
                 mov     dx,offset flags
@@ -129,7 +131,7 @@ write_setup     proc    near
                 mov     ds,dx
                 mov     ds:[data_handle],ax
                 mov     bx,ax
-                mov     cx,17
+                mov     cx,setup_size
                 mov     dx,seg flags
                 mov     ds,dx
                 mov     dx,offset flags

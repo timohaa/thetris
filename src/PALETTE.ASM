@@ -78,7 +78,7 @@ sp_lop:         lodsb
 
 ; Waits until a vertical retrace has started and ended.
 waitblank       proc    near
-                mov     dx,3dah
+                mov     dx,vga_status
 w_bl:           in      al,dx
                 test    al,8
                 jz      w_bl

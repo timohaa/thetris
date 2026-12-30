@@ -5,6 +5,8 @@
 
                 include common.inc
 
+panel_x         equ     263             ;x the score panel numbers centre on
+
 cseg            segment
                 assume  cs:cseg,ds:dseg
 
@@ -191,7 +193,7 @@ beep2:          push    ax
 beep_timer2:    mov     cx,3
                 jmp     bapp
 beep_timer:     mov     cx,1
-bapp:           mov     dx,3DAh
+bapp:           mov     dx,vga_status
 beep_l:         in      al,dx
                 test    al,8
                 jz      beep_l
@@ -206,35 +208,35 @@ beep_l_2:       in      al,dx
 show_score:     mov     dx,dseg
                 mov     ds,dx
                 mov     si,offset empty_buf
-                mov     ax,263
+                mov     ax,panel_x
                 mov     bx,28
                 call    center_text
                 mov     si,offset empty_buf
-                mov     ax,263
+                mov     ax,panel_x
                 mov     bx,72
                 call    center_text
                 mov     si,offset empty_buf
-                mov     ax,263
+                mov     ax,panel_x
                 mov     bx,116
                 call    center_text
                 mov     ax,ds:[rows]
                 mov     byte ptr ds:[converter],230
                 call    conv_int
                 mov     si,di
-                mov     ax,263
+                mov     ax,panel_x
                 mov     bx,72
                 call    center_text
                 mov     ax,ds:[score]
                 call    conv_int
                 mov     si,di
-                mov     ax,263
+                mov     ax,panel_x
                 mov     bx,28
                 call    center_text
                 xor     ah,ah
                 mov     al,ds:[level]
                 call    conv_int
                 mov     si,di
-                mov     ax,263
+                mov     ax,panel_x
                 mov     bx,116
                 call    center_text
                 ret

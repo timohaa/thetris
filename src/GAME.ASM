@@ -63,7 +63,7 @@ start_game:     mov     dx,seg picture
 ; frame and drop the piece when the timer reaches speed.
 wait_loop:      mov     dx,seg dseg
                 mov     ds,dx
-                mov     dx,3dah
+                mov     dx,vga_status
 wait_blank:     mov     ax,word ptr ds:[keycode]
                 test    al,0ffh
                 jnz     key_hit
@@ -216,15 +216,15 @@ req_loop:       push    cx
                 call    check_high_score
 
                 mov     si,offset game_over_tx
-                mov     ax,159
+                mov     ax,center_x
                 mov     bx,80
                 call    center_text
                 mov     si,offset a_again_tx
-                mov     ax,159
+                mov     ax,center_x
                 mov     bx,96
                 call    center_text
                 mov     si,offset main_men_tx
-                mov     ax,159
+                mov     ax,center_x
                 mov     bx,108
                 call    center_text
 
@@ -232,13 +232,13 @@ wait_keyr:      mov     ax,fs:[keycode]
                 test    al,0ffh
                 jz      wait_keyr
                 mov     word ptr ds:[keycode],0h
-                cmp     al,1eh          ;A
+                cmp     al,key_a
                 jnz     not_again
 
                 call    fade_out
                 jmp     new_game
 not_again:
-                cmp     al,1            ;Esc
+                cmp     al,key_esc
                 jnz     wait_keyr
                 call    fade_out
                 ret
@@ -251,16 +251,16 @@ check_high_score:
 
                 mov     si,offset hstab_a
 
-                cmp     number_of_pieces,7  ;game A has 7 pieces
+                cmp     number_of_pieces,pieces_a
                 jz      hs_not_game_b
                 mov     si,offset hstab_b
 hs_not_game_b:
                 mov     ax,score
 
                 mov     cx,10
-hs_find_loop:   cmp     41[si],ax       ;the score is at offset 41
+hs_find_loop:   cmp     hs_score[si],ax
                 jb      bigger
-                add     si,43
+                add     si,hs_entry
                 loop    hs_find_loop
                 jmp     no_high_score
 bigger:
@@ -272,13 +272,13 @@ bigger:
                 mov     player_name,dx
 
 ; Move the entries from this place on one place down, the last one first.
-                mov     ax,43
+                mov     ax,hs_entry
                 mul     cx
 
                 add     si,ax
                 add     di,ax
 
-                sub     si,43
+                sub     si,hs_entry
 
 hscopyloop:     movsd
                 movsd
@@ -292,8 +292,8 @@ hscopyloop:     movsd
                 movsd
                 movsw
                 movsb
-                sub     si,43*2
-                sub     di,43*2
+                sub     si,hs_entry*2
+                sub     di,hs_entry*2
                 loop    hscopyloop
 
                 mov     di,player_name
@@ -302,13 +302,13 @@ hscopyloop:     movsd
                 mov     name_counter,0h
                 mov     byte ptr [di],0h
                 mov     ax,score
-                mov     word ptr 41[di],ax
+                mov     word ptr hs_score[di],ax
                 mov     si,offset high_score_tx
-                mov     ax,159
+                mov     ax,center_x
                 mov     bx,80
                 call    center_text
                 mov     si,offset type_name_tx
-                mov     ax,159
+                mov     ax,center_x
                 mov     bx,96
                 call    center_text
 
@@ -385,12 +385,12 @@ redraw_name:
 
 ; Draw the name again over a blanked line.
                 mov     si,offset empty_buf2
-                mov     ax,159
+                mov     ax,center_x
                 mov     bx,108
                 call    center_text
 
                 mov     si,player_name
-                mov     ax,159
+                mov     ax,center_x
                 mov     bx,108
                 call    center_text
 

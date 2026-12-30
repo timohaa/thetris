@@ -26,6 +26,14 @@ high_a_y        equ     74              ;y of the first row of game A
 high_b_y        equ     74              ;y of the first row of game B
 high_bg_y       equ     10              ;y of the background picture
 vga_seg         equ     0a000h          ;segment of the VGA screen memory
+vga_status      equ     3dah            ;VGA status port, bit 3 = vertical retrace
+center_x        equ     159             ;x the menu and game texts centre on
+key_esc         equ     1               ;scan code of Esc
+key_a           equ     1eh             ;scan code of A
+pieces_a        equ     7               ;number of pieces in game A
+pieces_b        equ     15              ;number of pieces in game B
+hs_entry        equ     43              ;bytes in a high score entry
+hs_score        equ     41              ;offset of the score in an entry
 
 ;---------------------------------------------------------------- GRAPHICS
 

@@ -24,30 +24,30 @@ menu_again:
                 mov     fs,dx
 
                 mov     si,offset text_1
-                mov     ax,159
+                mov     ax,center_x
                 mov     bx,90
                 call    center_text
                 mov     si,offset text_2
-                mov     ax,159
+                mov     ax,center_x
                 mov     bx,101
                 call    center_text
                 mov     si,offset text_3
-                mov     ax,159
+                mov     ax,center_x
                 mov     bx,112
                 call    center_text
 
                 mov     si,offset text_6
-                mov     ax,159
+                mov     ax,center_x
                 mov     bx,123
                 call    center_text
 
                 mov     si,offset text_info
-                mov     ax,159
+                mov     ax,center_x
                 mov     bx,134
                 call    center_text
 
                 mov     si,offset text_4
-                mov     ax,159
+                mov     ax,center_x
                 mov     bx,145
                 call    center_text
 
@@ -59,16 +59,16 @@ wait_keyb:      mov     ax,fs:[keycode]
 
                 mov     word ptr ds:[keycode],0h
 
-                cmp     al,1eh          ;A
+                cmp     al,key_a
                 jnz     not_a
-                mov     fs:[number_of_pieces],7
+                mov     fs:[number_of_pieces],pieces_a
                 call    fade_out
                 call    game
                 jmp     menu_again
 not_a:
                 cmp     al,30h          ;B
                 jnz     not_b
-                mov     fs:[number_of_pieces],15
+                mov     fs:[number_of_pieces],pieces_b
                 call    fade_out
                 call    game
                 jmp     menu_again
@@ -92,7 +92,7 @@ not_i:          cmp     al,1fh          ;S
                 jmp     menu_again
 
 not_s:
-                cmp     al,1h           ;Esc
+                cmp     al,key_esc
                 jnz     wait_keyb
                 call    fade_out
                 ret
@@ -116,7 +116,7 @@ sin_loop:       mov     si,es:[di]
                 push    bx
                 push    es
                 push    di
-                mov     ax,159
+                mov     ax,center_x
                 call    center_text
                 pop     di
                 pop     es
@@ -175,7 +175,7 @@ setup_not_f:
                 xor     ds:[flags],nextflag
                 jmp     setup_again
 setup_not_n:
-                cmp     al,1h           ;Esc
+                cmp     al,key_esc
                 jnz     wait_keybs
 
                 call    fade_out
@@ -185,11 +185,11 @@ setup_not_n:
 ; Draws the setup menu with the current state of each setting.
 
 setup_screen:   mov     si,offset setup_menu
-                mov     ax,159
+                mov     ax,center_x
                 mov     bx,50
                 call    center_text
                 mov     si,offset setup_1
-                mov     ax,159
+                mov     ax,center_x
                 mov     bx,77
                 call    center_text
                 mov     si,offset setup_2off
@@ -197,7 +197,7 @@ setup_screen:   mov     si,offset setup_menu
                 jz      ff_off
                 mov     si,offset setup_2on
 ff_off:
-                mov     ax,159
+                mov     ax,center_x
                 mov     bx,88
                 call    center_text
 
@@ -206,7 +206,7 @@ ff_off:
                 jz      sf_off
                 mov     si,offset setup_3on
 sf_off:
-                mov     ax,159
+                mov     ax,center_x
                 mov     bx,99
                 call    center_text
 
@@ -215,12 +215,12 @@ sf_off:
                 jz      nf_off
                 mov     si,offset setup_4on
 nf_off:
-                mov     ax,159
+                mov     ax,center_x
                 mov     bx,110
                 call    center_text
 
                 mov     si,offset setup_5
-                mov     ax,159
+                mov     ax,center_x
                 mov     bx,121
                 call    center_text
                 ret
@@ -232,7 +232,7 @@ redefine_keys:
                 call    fade_out
                 call    clear_screen
                 mov     si,offset redefine_text
-                mov     ax,159
+                mov     ax,center_x
                 mov     bx,10
                 call    center_text
 
@@ -384,14 +384,14 @@ hs_loop:        push    si
                 call    output_text
                 pop     si
                 pop     bx
-                add     si,41
+                add     si,hs_score
                 mov     ax,high_a_xr
                 call    right_align_int
                 pop     cx
                 pop     bx
                 pop     si
                 add     bx,11
-                add     si,43
+                add     si,hs_entry
                 loop    hs_loop
 
                 mov     cx,10
@@ -406,14 +406,14 @@ hs_loop2:       push    si
                 call    output_text
                 pop     si
                 pop     bx
-                add     si,41
+                add     si,hs_score
                 mov     ax,high_b_xr
                 call    right_align_int
                 pop     cx
                 pop     bx
                 pop     si
                 add     bx,11
-                add     si,43
+                add     si,hs_entry
                 loop    hs_loop2
 
                 call    fade_in
@@ -435,7 +435,7 @@ wait_keybh2:    mov     ax,ds:[keycode]
 
 ask_level:      call    clear_screen
                 mov     si,offset level_text
-                mov     ax,159
+                mov     ax,center_x
                 mov     bx,94
                 call    center_text
 
@@ -446,7 +446,7 @@ wait_keyc:      mov     ax,fs:[keycode]
                 jz      wait_keyc
                 mov     word ptr ds:[keycode],0h
 
-                cmp     al,1h           ;Esc
+                cmp     al,key_esc
                 jz      esc_hit
                 cmp     al,0bh          ;the 0 key
                 ja      wait_keyc
