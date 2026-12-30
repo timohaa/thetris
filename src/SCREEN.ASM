@@ -180,7 +180,7 @@ clear_screen    proc    near
                 xor     di,di
                 xor     eax,eax
                 mov     cx,16000
-                rep     stosd                   ;clear screen
+                rep     stosd
                 ret
                 endp
 

@@ -61,7 +61,7 @@ new_kb_int      proc    far
                 mov     es,bx
 
                 in      al,060h         ; get key code
-                push    ax              ; save it
+                push    ax
                 in      al,061h         ; get current control
                 mov     ah,al           ; save PB control
                 or      al,80h          ; set keyboard bit
