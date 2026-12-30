@@ -78,8 +78,8 @@ not assemble is wasted work.
 2. **Rebuild:** `tools/build.sh` must exit 0 and print the baseline
    hash. Skip only when the toolchain is missing.
 3. **Markdown:** over every `.md` modified in scope or touched by the
-   pipeline, run `markdownlint --config .markdownlint.json --fix`,
-   then `markdown-table-formatter`, then a final `markdownlint`
+   pipeline, run `npx markdownlint-cli2 --config .markdownlint.json --fix`,
+   then `markdown-table-formatter`, then a final `npx markdownlint-cli2`
    verify. Report residual findings in the summary rather than
    spawning an agent for them.
 
