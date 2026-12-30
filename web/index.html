@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Tris</title>
+  <link rel="stylesheet" href="js-dos/js-dos.css">
+  <script src="js-dos/js-dos.js"></script>
+  <style>
+    html, body { height: 100%; margin: 0; background: #000; }
+    #dos { width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <div id="dos"></div>
+  <script>
+    Dos(document.getElementById("dos"), {
+      url: "thetris.jsdos",
+      pathPrefix: "js-dos/emulators/",
+      backend: "dosbox",
+      backendLocked: true,
+      renderAspect: "4/3",
+    });
+  </script>
+</body>
+</html>

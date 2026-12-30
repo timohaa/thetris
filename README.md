@@ -16,6 +16,11 @@ The original, unmodified source is in commit
 [`5739743`](https://github.com/timohaa/thetris/tree/573974346ee7a22f3f028f36ca8c847bba277154),
 the last one before the split.
 
+## Play in the Browser
+
+[Play The Tris](https://timohaa.github.io/thetris/) in a web browser. The page runs the released
+THETRIS.EXE in [js-dos](https://js-dos.com).
+
 ## How to Compile
 
 You will need MS-DOS in one form or another, and Borland Turbo Assembler.
@@ -71,6 +76,7 @@ C:\THETRIS>thetris
 | inc/THETRIS.PAL  | A generated palette file                                                                                 |
 | gfx/*.OBJ        | These are the graphics as linkable OBJ files.                                                            |
 | gfx/*.LBM        | The graphics in Deluxe Paint format (320 px x 200 px, 256 colors)                                        |
+| web/             | The web page for playing the game in a browser, and its DOSBox configuration.                            |
 | tools/build.sh   | Builds the game in a headless DOSBox-X and prints the SHA-256 of THETRIS.EXE.                            |
 | tools/lint.sh    | Checks the source format: line endings, encoding, column layout and module registration.                 |
 
